@@ -48,6 +48,36 @@ function readBody(req) {
   return {};
 }
 
+// ---- request limits ---------------------------------------------------------------
+// Counted in the function's own memory, so they hold per running instance, not across
+// instances. The shared limit is the rate-limit rule on /api/contact in the Vercel
+// Firewall; these are the second line behind it.
+var WINDOW_MS = 10 * 60 * 1000;
+var LIMITS = { ip: 5, recipient: 2, all: 40 };
+var hits = { ip: new Map(), recipient: new Map(), all: new Map() };
+
+function clientIp(req) {
+  return (header(req, 'x-real-ip') || header(req, 'x-forwarded-for').split(',')[0] || 'unknown').trim();
+}
+
+// true when this key is still inside its allowance; counts the request when it is
+function allow(kind, key, now) {
+  var map = hits[kind];
+  var list = (map.get(key) || []).filter(function (t) { return now - t < WINDOW_MS; });
+  if (list.length >= LIMITS[kind]) { map.set(key, list); return false; }
+  list.push(now);
+  map.set(key, list);
+  if (map.size > 5000) {
+    map.forEach(function (v, k) { if (!v.length || now - v[v.length - 1] >= WINDOW_MS) map.delete(k); });
+  }
+  return true;
+}
+
+function tooMany(res) {
+  res.setHeader('Retry-After', String(Math.ceil(WINDOW_MS / 1000)));
+  return send(res, 429, { ok: false, error: 'too_many_requests' });
+}
+
 function header(req, name) {
   var v = req.headers && req.headers[name];
   return Array.isArray(v) ? String(v[0] || '') : String(v || '');
@@ -93,6 +123,12 @@ module.exports = async function (req, res) {
   if (!email || !EMAIL_RE.test(email)) fields.push('email');
   if (mode !== 'brochure' && !message) fields.push('message');
   if (fields.length) return send(res, 400, { ok: false, error: 'invalid', fields: fields });
+
+  // at most 5 sends per visitor, 2 per recipient and 40 in all, every 10 minutes
+  var now = Date.now();
+  if (!allow('ip', clientIp(req), now) || !allow('recipient', email.toLowerCase(), now) || !allow('all', 'all', now)) {
+    return tooMany(res);
+  }
 
   var env = process.env;
   var user = env.SMTP_USER;
