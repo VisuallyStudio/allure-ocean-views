@@ -18,7 +18,8 @@ var SUBJECTS = {
   brochure: 'Brochure request — Allure Ocean Views'
 };
 
-var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+// one address only: no spaces, commas, angle brackets, quotes or semicolons
+var EMAIL_RE = /^[A-Za-z0-9.!#$%&'*+\/=?^_`{|}~-]{1,64}@[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+$/;
 
 function str(v, max) {
   if (typeof v !== 'string') return '';
