@@ -957,6 +957,13 @@ footer.credits{--mv-gold:#ffb951;--mv-gold-deep:#e19e39;--mv-black:#000;--mv-pag
 .fin-round:hover .fr-core{background:var(--paper);transform:scale(1.08)}
 .fin-round:hover .fr-core svg{transform:translateY(3px)}
 .fin-round:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:50%}
+/* the same round call for the brochure, set inside a light section */
+.bro-seal{position:relative;flex:none;width:clamp(112px,9.4vw,146px);aspect-ratio:1;display:grid;place-items:center;color:var(--ink)}
+.bro-seal .fr-core{background:var(--ink);color:var(--paper)}
+.bro-seal:hover .fr-core{background:var(--sage);transform:scale(1.08)}
+.bro-seal:hover .fr-core svg{transform:translateY(3px)}
+.bro-seal:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:50%}
+#concept .concept-seal{margin:0 auto}
 @keyframes fr-spin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.fr-ring{animation:none}}
 
@@ -1007,6 +1014,8 @@ footer.credits{--mv-gold:#ffb951;--mv-gold-deep:#e19e39;--mv-black:#000;--mv-pag
 .pl-head h2{font-size:clamp(2rem,5vw,5.4rem);line-height:1;margin-top:1.2rem}
 .pl-head h2 em{color:var(--sage);text-transform:none}
 .pl-body{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);column-gap:clamp(2rem,5vw,6rem);align-items:start;margin-top:clamp(2.6rem,7vh,5rem)}
+.pl-side{display:flex;flex-direction:column;justify-content:space-between;align-self:stretch}
+.pl-seal{margin-top:clamp(2rem,5vh,3.4rem)}
 .pl-list{display:flex;flex-direction:column;align-items:flex-start;gap:clamp(.5rem,1.3vh,1rem);padding-top:.4rem}
 .pl-tab{background:none;border:0;padding:0;cursor:pointer;color:var(--ink);display:flex;align-items:baseline;gap:1rem;text-align:left;
   font-family:var(--serif);font-weight:400;font-size:clamp(1.2rem,2vw,2.3rem);line-height:1.12;letter-spacing:.03em;text-transform:uppercase;white-space:nowrap;
@@ -1035,7 +1044,8 @@ footer.credits{--mv-gold:#ffb951;--mv-gold-deep:#e19e39;--mv-black:#000;--mv-pag
 .pl-thumb.is-on{opacity:1;outline-color:var(--ink)}
 @media(max-width:860px){
   .pl-in{width:calc(100% - 4.9rem);margin:0 1.3rem 0 3.6rem}
-  .pl-body{display:block}
+  .pl-body{display:flex;flex-direction:column}.pl-side{display:contents}.pl-list{order:1}.pl-stage{order:2}
+  .pl-seal{order:3;align-self:center;margin-top:2.4rem}
   .pl-list{flex-direction:row;gap:1.4rem;overflow-x:auto;padding:0 1.3rem .9rem 0;margin:0 -1.3rem 1.2rem 0;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .pl-list::-webkit-scrollbar{display:none}
   .pl-tab{font-size:1.05rem;gap:.5rem;flex:none}.pl-tab.is-on{transform:none}
@@ -1250,7 +1260,10 @@ footer.credits{--mv-gold:#ffb951;--mv-gold-deep:#e19e39;--mv-black:#000;--mv-pag
     <p class="eyebrow">The concept</p>
     <h2 class="display" id="mani-title">An island drawn as one gesture — a ring of homes on the reef, villas along the shore, a green at its centre</h2>
     <p class="concept-sub">Nothing else for miles. Which is the point.</p>
-    <img class="emblem" src="img/mark-ink.svg" width="58" height="58" alt="">
+    <a class="bro-seal concept-seal" href="brochure/" target="_blank" rel="noopener" data-modal="brochure" data-cursor aria-label="Receive the brochure, 32 pages">
+      <svg class="fr-ring" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="fr-arc-concept" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/></defs><text><textPath href="#fr-arc-concept" textLength="496" lengthAdjust="spacing">RECEIVE THE BROCHURE · 32 PAGES · RECEIVE THE BROCHURE · 32 PAGES ·</textPath></text></svg>
+      <span class="fr-core"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span>
+    </a>
     <figure class="concept-ring"><div class="cr-frame"><img src="img/concept-ring.webp" width="2400" height="1800" loading="lazy" decoding="async" alt="The ring of ocean homes on the reef, joined to the beach by a single timber walkway"></div><figcaption><span>The Ring</span>Ocean homes on the reef</figcaption></figure>
   </div>
 </section>
@@ -1347,7 +1360,13 @@ footer.credits{--mv-gold:#ffb951;--mv-gold-deep:#e19e39;--mv-black:#000;--mv-pag
       <h2 class="display" id="places-title">The island, <em>place by place</em></h2>
     </div>
     <div class="pl-body">
+      <div class="pl-side">
       <div class="pl-list" role="tablist" aria-label="Places on the island"><button class="pl-tab is-on" type="button" role="tab" aria-selected="true" data-place="0" data-cursor><span>01</span>The Ring</button><button class="pl-tab" type="button" role="tab" aria-selected="false" data-place="1" data-cursor><span>02</span>Golf course</button><button class="pl-tab" type="button" role="tab" aria-selected="false" data-place="2" data-cursor><span>03</span>Tennis court</button><button class="pl-tab" type="button" role="tab" aria-selected="false" data-place="3" data-cursor><span>04</span>Central pond</button><button class="pl-tab" type="button" role="tab" aria-selected="false" data-place="4" data-cursor><span>05</span>Passages</button><button class="pl-tab" type="button" role="tab" aria-selected="false" data-place="5" data-cursor><span>06</span>Restaurant / Bar</button><button class="pl-tab" type="button" role="tab" aria-selected="false" data-place="6" data-cursor><span>07</span>The Villas</button><button class="pl-tab" type="button" role="tab" aria-selected="false" data-place="7" data-cursor><span>08</span>Port</button></div>
+      <a class="bro-seal pl-seal" href="brochure/" target="_blank" rel="noopener" data-modal="brochure" data-cursor aria-label="Receive the brochure, 32 pages">
+      <svg class="fr-ring" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="fr-arc-places" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/></defs><text><textPath href="#fr-arc-places" textLength="496" lengthAdjust="spacing">RECEIVE THE BROCHURE · 32 PAGES · RECEIVE THE BROCHURE · 32 PAGES ·</textPath></text></svg>
+      <span class="fr-core"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span>
+    </a>
+      </div>
       <div class="pl-stage">
         <button class="pl-frame" type="button" aria-label="Enlarge the photograph" data-cursor>
           <img class="pl-a is-on" src="img/loc-ring-1.webp" width="1800" height="1200" loading="lazy" decoding="async" alt="The ocean homes on their walkway over the lagoon, seen from the air"><img class="pl-b" alt="" width="1800" height="1200">
@@ -1606,8 +1625,8 @@ footer.credits{--mv-gold:#ffb951;--mv-gold-deep:#e19e39;--mv-black:#000;--mv-pag
     <img class="fin-ocean" src="img/word-ocean-white.webp" alt="">
   </div>
   <p class="fin-coords">North Malé Atoll · 3°N · 73°E</p>
-  <a class="fin-round" href="brochure/" target="_blank" rel="noopener" data-modal="brochure" data-cursor aria-label="Receive the brochure, 25 pages">
-    <svg class="fr-ring" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="fr-arc" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/></defs><text><textPath href="#fr-arc" textLength="496" lengthAdjust="spacing">RECEIVE THE BROCHURE · 25 PAGES · RECEIVE THE BROCHURE · 25 PAGES ·</textPath></text></svg>
+  <a class="fin-round" href="brochure/" target="_blank" rel="noopener" data-modal="brochure" data-cursor aria-label="Receive the brochure, 32 pages">
+    <svg class="fr-ring" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="fr-arc" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/></defs><text><textPath href="#fr-arc" textLength="496" lengthAdjust="spacing">RECEIVE THE BROCHURE · 32 PAGES · RECEIVE THE BROCHURE · 32 PAGES ·</textPath></text></svg>
     <span class="fr-core"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span>
   </a>
   <a class="to-top" href="#hero" data-cursor>To top</a>
@@ -2652,10 +2671,9 @@ gsap.utils.toArray('.palm').forEach(function(p){
   gsap.from('#mani-title .w i',{yPercent:115,duration:.95,ease:'power3.out',stagger:.03,
     scrollTrigger:{trigger:'#concept .wrap',start:'top 74%'}});
   gsap.from('#concept .eyebrow',{opacity:0,y:14,duration:.8,scrollTrigger:{trigger:'#concept .wrap',start:'top 78%'}});
-  gsap.from('#concept .concept-sub,#concept .emblem',{opacity:0,y:24,duration:1,stagger:.15,ease:'power3.out',
+  gsap.from('#concept .concept-sub,#concept .concept-seal',{opacity:0,y:24,duration:1,stagger:.15,ease:'power3.out',
     scrollTrigger:{trigger:'#concept .concept-sub',start:'top 88%'}});
   gsap.from('.concept-ring',{opacity:0,y:46,duration:1.2,ease:'power3.out',scrollTrigger:{trigger:'.concept-ring',start:'top 86%'}});
-  gsap.to('#concept .emblem',{rotation:-180,ease:'none',scrollTrigger:{trigger:'#concept',start:'top bottom',end:'bottom top',scrub:1}});
 })();
 
 /* ---------- the island: headline, then the shoreline draws itself and names its places ---------- */
