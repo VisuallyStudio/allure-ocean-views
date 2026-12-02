@@ -48,10 +48,30 @@ function readBody(req) {
   return {};
 }
 
+function header(req, name) {
+  var v = req.headers && req.headers[name];
+  return Array.isArray(v) ? String(v[0] || '') : String(v || '');
+}
+
+// The form posts JSON from the site's own pages. A request from another site's page,
+// or a form-style post that skips the browser's preflight, is refused.
+function sameOrigin(req) {
+  var origin = header(req, 'origin');
+  var host = (header(req, 'x-forwarded-host') || header(req, 'host')).toLowerCase();
+  if (!origin || !host) return false;
+  try { return new URL(origin).host.toLowerCase() === host; } catch (e) { return false; }
+}
+
 module.exports = async function (req, res) {
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
     return send(res, 405, { ok: false, error: 'method_not_allowed' });
+  }
+  if (header(req, 'content-type').toLowerCase().indexOf('application/json') !== 0) {
+    return send(res, 415, { ok: false, error: 'unsupported_media_type' });
+  }
+  if (!sameOrigin(req)) {
+    return send(res, 403, { ok: false, error: 'forbidden' });
   }
 
   var body = readBody(req);
