@@ -62,7 +62,7 @@ module.exports = async function (req, res) {
   }
 
   var mode = Object.prototype.hasOwnProperty.call(SUBJECTS, body.mode) ? body.mode : 'contact';
-  var name = oneLine(str(body.name, 200));
+  var name = oneLine(str(body.name, 80));
   var email = oneLine(str(body.email, 254));
   var company = oneLine(str(body.company, 200));
   var message = str(body.message, 5000);
@@ -120,7 +120,7 @@ module.exports = async function (req, res) {
     var fromAddr = (String(from).match(/<([^>]+)>/) || [null, String(from)])[1].trim();
     var mail = {
       from: miv ? { name: 'Make It Visually', address: fromAddr } : from,
-      to: { name: name, address: email },
+      to: email,
       replyTo: to,
       subject: visitorMail.subject,
       text: visitorMail.text,

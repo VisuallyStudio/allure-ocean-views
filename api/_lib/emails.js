@@ -34,6 +34,14 @@ function nl2br(s) {
   return esc(s).replace(/\r?\n/g, '<br>');
 }
 
+// The confirmation goes to whatever address was typed in the form, so it must not carry
+// free text from the form: only the first name, letters only, is used in the greeting.
+function greeting(name) {
+  var first = String(name == null ? '' : name).trim().split(/\s+/)[0] || '';
+  first = first.replace(/[^\p{L}\p{M}'’-]/gu, '').slice(0, 40);
+  return first ? 'Hello ' + first : 'Hello';
+}
+
 function siteUrl(env) {
   var u = (env && env.SITE_URL) || 'https://allure-oceanviews.com';
   return u.replace(/\/+$/, '');
@@ -106,7 +114,7 @@ function visitor(d, env) {
     + '<p style="margin:0 0 6px;font-family:' + SANS + ';font-size:11px;letter-spacing:4px;text-transform:uppercase;color:' + C.sage + '">'
     + (bro ? 'The brochure' : 'Enquiry received') + '</p>'
     + '<h1 style="margin:0 0 22px;font-family:' + SERIF + ';font-weight:400;font-size:30px;line-height:38px;color:' + C.abyss + '">'
-    + 'Hello ' + esc(d.name) + ',</h1>'
+    + esc(greeting(d.name)) + ',</h1>'
     + '<p style="margin:0 0 16px;font-family:' + SANS + ';font-size:15px;line-height:25px;color:#33504b">' + esc(lead) + '</p>'
     + '<p style="margin:0 0 30px;font-family:' + SANS + ';font-size:15px;line-height:25px;color:#33504b">' + esc(second) + '</p>'
     + button(site + '/brochure/', 'Open the interactive brochure', C.abyss, C.paper)
@@ -129,7 +137,7 @@ function visitor(d, env) {
     + 'You received this email because you used the form at '
     + '<a href="' + site + '/" style="color:' + C.sage + ';text-decoration:none">' + esc(site.replace(/^https?:\/\//, '')) + '</a>.';
 
-  var text = 'Hello ' + d.name + ',\n\n' + lead + '\n\n' + second
+  var text = greeting(d.name) + ',\n\n' + lead + '\n\n' + second
     + '\n\nInteractive brochure: ' + site + '/brochure/'
     + '\nAttached: allure-ocean-views-brochure.pdf'
     + '\n\nQuestions? Simply reply to this email.'
@@ -277,12 +285,9 @@ function mivVisitor(d, env) {
 
   var body = mivEyebrow('Message received')
     + '<h1 style="margin:0 0 20px;font-family:' + MSANS + ';font-weight:700;font-size:32px;line-height:38px;color:' + M.ink + '">'
-    + 'Hello ' + esc(d.name) + '<span style="color:' + M.gold + '">,</span></h1>'
+    + esc(greeting(d.name)) + '<span style="color:' + M.gold + '">,</span></h1>'
     + '<p style="margin:0 0 14px;font-family:' + MSANS + ';font-size:15px;line-height:24px;color:' + M.soft + '">' + esc(lead) + '</p>'
     + '<p style="margin:0 0 28px;font-family:' + MSANS + ';font-size:15px;line-height:24px;color:' + M.soft + '">' + esc(second) + '</p>'
-    + mivLabel('Your project')
-    + mivQuote(d.message)
-    + '<div style="height:32px;line-height:32px">&nbsp;</div>'
     + mivButton('https://makeitvisually.com', 'Visit makeitvisually.com')
     + '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:32px">'
     + '<tr><td style="border-top:1px solid ' + M.line + ';padding-top:22px;font-family:' + MSANS + ';font-size:13px;line-height:21px;color:' + M.muted + '">'
@@ -294,8 +299,7 @@ function mivVisitor(d, env) {
     + 'You received this email because you used the form at '
     + '<a href="' + site + '/" style="color:' + M.soft + ';text-decoration:none">' + esc(site.replace(/^https?:\/\//, '')) + '</a>.';
 
-  var text = 'Hello ' + d.name + ',\n\n' + lead + '\n\n' + second
-    + '\n\nYour project:\n' + d.message
+  var text = greeting(d.name) + ',\n\n' + lead + '\n\n' + second
     + '\n\nQuestions in the meantime? Simply reply to this email.'
     + '\n\nBest regards,\nMake It Visually\nmail@makeitvisually.com\nhttps://makeitvisually.com\n';
 
