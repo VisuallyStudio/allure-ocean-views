@@ -73,6 +73,11 @@ function allow(kind, key, now) {
   return true;
 }
 
+// One line per outcome, with no name, address or message in it.
+function log(event, detail) {
+  console.log('[contact] ' + event + (detail ? ' ' + detail : ''));
+}
+
 function tooMany(res) {
   res.setHeader('Retry-After', String(Math.ceil(WINDOW_MS / 1000)));
   return send(res, 429, { ok: false, error: 'too_many_requests' });
@@ -98,9 +103,11 @@ module.exports = async function (req, res) {
     return send(res, 405, { ok: false, error: 'method_not_allowed' });
   }
   if (header(req, 'content-type').toLowerCase().indexOf('application/json') !== 0) {
+    log('refused', 'reason=content-type');
     return send(res, 415, { ok: false, error: 'unsupported_media_type' });
   }
   if (!sameOrigin(req)) {
+    log('refused', 'reason=origin');
     return send(res, 403, { ok: false, error: 'forbidden' });
   }
 
@@ -109,6 +116,7 @@ module.exports = async function (req, res) {
 
   // honeypot: real visitors never fill this in; pretend success and send nothing
   if (typeof body.website === 'string' ? body.website.trim() : body.website) {
+    log('refused', 'reason=honeypot');
     return send(res, 200, { ok: true });
   }
 
@@ -122,11 +130,15 @@ module.exports = async function (req, res) {
   if (!name) fields.push('name');
   if (!email || !EMAIL_RE.test(email)) fields.push('email');
   if (mode !== 'brochure' && !message) fields.push('message');
-  if (fields.length) return send(res, 400, { ok: false, error: 'invalid', fields: fields });
+  if (fields.length) {
+    log('refused', 'reason=invalid fields=' + fields.join(','));
+    return send(res, 400, { ok: false, error: 'invalid', fields: fields });
+  }
 
   // at most 5 sends per visitor, 2 per recipient and 40 in all, every 10 minutes
   var now = Date.now();
   if (!allow('ip', clientIp(req), now) || !allow('recipient', email.toLowerCase(), now) || !allow('all', 'all', now)) {
+    log('refused', 'reason=rate-limit');
     return tooMany(res);
   }
 
@@ -199,5 +211,6 @@ module.exports = async function (req, res) {
     }
   }
 
+  log('sent', 'mode=' + mode);
   return send(res, 200, { ok: true });
 };
