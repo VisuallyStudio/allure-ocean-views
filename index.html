@@ -672,6 +672,8 @@ footer.credits{--mv-gold:#ffb951;--mv-gold-deep:#e19e39;--mv-black:#000;--mv-pag
 .cr-base a{color:var(--mv-ink);border-bottom:1px solid var(--mv-line);padding-bottom:1px;transition:border-color .3s}
 .cr-base a:hover{border-color:var(--mv-gold)}
 .cr-mid{text-align:center}
+.cr-base{flex-wrap:wrap}
+.cr-legal{flex:0 0 100%;display:flex;flex-wrap:wrap;gap:.5rem 1.8rem}
 @media(max-width:860px){footer.credits{padding-left:4.6rem}
   .cr-miv{grid-template-columns:1fr;gap:1.6rem;justify-items:start}
   .cr-base{flex-direction:column;align-items:flex-start;gap:.5rem}.cr-mid{text-align:left}}
@@ -1630,6 +1632,10 @@ footer.credits{--mv-gold:#ffb951;--mv-gold-deep:#e19e39;--mv-black:#000;--mv-pag
     <span>Allure Ocean Views</span>
     <span class="cr-mid">A case study in architectural visualization, CGI film, brand and web by <a href="https://makeitvisually.com" target="_blank" rel="noopener" data-cursor>Make It Visually</a> · Portugal</span>
     <span>MMXXVI</span>
+    <nav class="cr-legal" aria-label="Legal">
+      <a href="https://makeitvisually.com/terms-and-conditions/" target="_blank" rel="noopener" data-cursor>Terms &amp; Conditions</a>
+      <a href="https://makeitvisually.com/privacy-policy/" target="_blank" rel="noopener" data-cursor>Privacy Policy</a>
+    </nav>
   </div>
 </footer>
 
