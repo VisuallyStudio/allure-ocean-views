@@ -53,7 +53,7 @@ function readBody(req) {
 // instances. The shared limit is the rate-limit rule on /api/contact in the Vercel
 // Firewall; these are the second line behind it.
 var WINDOW_MS = 10 * 60 * 1000;
-var LIMITS = { ip: 5, recipient: 2, all: 40 };
+var LIMITS = { ip: 5, recipient: 3, all: 40 };
 var hits = { ip: new Map(), recipient: new Map(), all: new Map() };
 
 function clientIp(req) {
@@ -135,7 +135,7 @@ module.exports = async function (req, res) {
     return send(res, 400, { ok: false, error: 'invalid', fields: fields });
   }
 
-  // at most 5 sends per visitor, 2 per recipient and 40 in all, every 10 minutes
+  // at most 5 sends per visitor, 3 per recipient and 40 in all, every 10 minutes
   var now = Date.now();
   if (!allow('ip', clientIp(req), now) || !allow('recipient', email.toLowerCase(), now) || !allow('all', 'all', now)) {
     log('refused', 'reason=rate-limit');
