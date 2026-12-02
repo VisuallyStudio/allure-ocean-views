@@ -139,7 +139,9 @@ module.exports = async function (req, res) {
   }
   var port = parseInt(env.SMTP_PORT, 10) || 465;
 
-  var data = { mode: mode, name: name, email: email, company: company, message: message, date: new Date() };
+  // The brochure goes out as a download link. BROCHURE_ATTACH=true attaches the 9 MB PDF instead.
+  var attach = String(env.BROCHURE_ATTACH || 'false').trim().toLowerCase() === 'true';
+  var data = { mode: mode, name: name, email: email, company: company, message: message, date: new Date(), attach: attach };
 
   var from = env.MAIL_FROM || user;
   var to = env.MAIL_TO || 'mail@makeitvisually.com';
@@ -168,7 +170,7 @@ module.exports = async function (req, res) {
 
   // 2. confirmation to the visitor; a failure here is logged only.
   // "Let's talk" (Make It Visually) gets the studio's own email with no attachment;
-  // the other modes get the Allure email with the brochure PDF, unless SEND_BROCHURE=false.
+  // the other modes get the Allure email with the brochure (link or attachment), unless SEND_BROCHURE=false.
   var miv = emails.isMiv(mode);
   if (miv || String(env.SEND_BROCHURE || 'true').trim().toLowerCase() !== 'false') {
     var visitorMail = emails.visitor(data, env);
@@ -183,7 +185,7 @@ module.exports = async function (req, res) {
       text: visitorMail.text,
       html: visitorMail.html
     };
-    if (!miv) {
+    if (!miv && attach) {
       mail.attachments = [{
         filename: 'allure-ocean-views-brochure.pdf',
         path: BROCHURE_PDF,

@@ -10,7 +10,7 @@ Site version: V5.8 (24 Nov 2026).
 The enquiry form posts to `/api/contact` (`api/contact.js`, a Vercel Node function using nodemailer). Each valid submission sends:
 
 1. a notification to `MAIL_TO` (reply-to is the visitor), and
-2. a confirmation to the visitor with `brochure/allure-ocean-views-brochure.pdf` attached (reply-to is `MAIL_TO`), unless `SEND_BROCHURE=false`.
+2. a confirmation to the visitor with a download link to `brochure/allure-ocean-views-brochure.pdf` (reply-to is `MAIL_TO`), unless `SEND_BROCHURE=false`. `BROCHURE_ATTACH=true` attaches the PDF instead of linking it.
 
 If the notification fails, the form falls back to opening the visitor's email app (mailto). A failed visitor confirmation is only logged. The PDF is bundled into the function by `functions.includeFiles` in `vercel.json`.
 
@@ -25,6 +25,7 @@ Set these in Vercel > Project > Settings > Environment Variables (see `.env.exam
 | `MAIL_FROM` | `SMTP_USER` | Can be `Name <address>` |
 | `MAIL_TO` | `mail@makeitvisually.com` | Where enquiries arrive |
 | `SEND_BROCHURE` | `true` | `false` disables the visitor email |
+| `BROCHURE_ATTACH` | `false` | `true` attaches the 9 MB PDF instead of sending a link |
 
 Without `SMTP_USER` / `SMTP_PASS` the function answers 500 `not_configured` and the form falls back to mailto.
 

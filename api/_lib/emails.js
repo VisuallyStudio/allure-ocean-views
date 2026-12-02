@@ -94,12 +94,18 @@ function visitor(d, env) {
   var site = siteUrl(env);
   var bro = d.mode === 'brochure';
   var subject = bro ? 'Your Allure Ocean Views brochure' : 'We have received your enquiry — Make It Visually';
+  // the PDF travels as a link unless BROCHURE_ATTACH=true (see api/contact.js)
+  var att = d.attach === true;
+  var pdf = site + '/brochure/allure-ocean-views-brochure.pdf';
   var lead = bro
-    ? 'Thank you for your interest in Allure Ocean Views. The brochure is attached to this email as a PDF, and the interactive version is one click away.'
+    ? 'Thank you for your interest in Allure Ocean Views. '
+      + (att ? 'The brochure is attached to this email as a PDF, and the interactive version is one click away.'
+             : 'The brochure is ready to download as a PDF, and the interactive version is one click away.')
     : 'Thank you for writing to us. We have received your enquiry and will come back to you shortly with references, scope and timings.';
   var second = bro
     ? 'Thirty-two pages on the island, the residences and the club, made by Make It Visually: renders, film, brand, brochure and website.'
-    : 'In the meantime, the Allure Ocean Views brochure is attached as a PDF. It shows what we produce for a development before it is built: renders, film, brand, brochure and website.';
+    : 'In the meantime, the Allure Ocean Views brochure is ' + (att ? 'attached as a PDF' : 'ready to download as a PDF')
+      + '. It shows what we produce for a development before it is built: renders, film, brand, brochure and website.';
 
   var body = ''
     // header band
@@ -117,10 +123,13 @@ function visitor(d, env) {
     + esc(greeting(d.name)) + ',</h1>'
     + '<p style="margin:0 0 16px;font-family:' + SANS + ';font-size:15px;line-height:25px;color:#33504b">' + esc(lead) + '</p>'
     + '<p style="margin:0 0 30px;font-family:' + SANS + ';font-size:15px;line-height:25px;color:#33504b">' + esc(second) + '</p>'
-    + button(site + '/brochure/', 'Open the interactive brochure', C.abyss, C.paper)
+    + (att ? button(site + '/brochure/', 'Open the interactive brochure', C.abyss, C.paper)
+           : button(pdf, 'Download the brochure (PDF)', C.abyss, C.paper))
     + '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:30px">'
     + '<tr><td style="border-top:1px solid ' + C.line + ';padding-top:22px;font-family:' + SANS + ';font-size:13px;line-height:21px;color:' + C.muted + '">'
-    + '<strong style="color:' + C.abyss + ';font-weight:600">Attached:</strong> allure-ocean-views-brochure.pdf<br>'
+    + (att ? '<strong style="color:' + C.abyss + ';font-weight:600">Attached:</strong> allure-ocean-views-brochure.pdf<br>'
+           : '<strong style="color:' + C.abyss + ';font-weight:600">Interactive version:</strong> '
+             + '<a href="' + site + '/brochure/" style="color:' + C.abyss + '">' + esc(site.replace(/^https?:\/\//, '')) + '/brochure</a><br>')
     + 'Questions? Simply reply to this email.</td></tr></table>'
     + '</td></tr>'
     // studio band
@@ -139,14 +148,14 @@ function visitor(d, env) {
 
   var text = greeting(d.name) + ',\n\n' + lead + '\n\n' + second
     + '\n\nInteractive brochure: ' + site + '/brochure/'
-    + '\nAttached: allure-ocean-views-brochure.pdf'
+    + (att ? '\nAttached: allure-ocean-views-brochure.pdf' : '\nBrochure (PDF): ' + pdf)
     + '\n\nQuestions? Simply reply to this email.'
     + '\n\nBest regards,\nMake It Visually\nmail@makeitvisually.com\nhttps://makeitvisually.com'
     + '\n\n--\nAllure Ocean Views is a concept project created by Make It Visually as a case study. No property is for sale.\n';
 
   return {
     subject: subject,
-    html: shell({ title: subject, preheader: bro ? 'The brochure is attached as a PDF.' : 'We will reply shortly. The brochure is attached.', body: body, footer: footer, bg: C.paper }),
+    html: shell({ title: subject, preheader: bro ? (att ? 'The brochure is attached as a PDF.' : 'Your brochure is ready to download.') : (att ? 'We will reply shortly. The brochure is attached.' : 'We will reply shortly. The brochure is one click away.'), body: body, footer: footer, bg: C.paper }),
     text: text
   };
 }
